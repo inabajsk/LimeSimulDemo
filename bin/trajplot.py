@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plot a trajectory log written by traj.py on the 2-D map.
 
-Usage:  python3 trajplot.py traj.json [OUT.png] [--goal X Y]
+Usage:  python3 trajplot.py traj.json [OUT.png]
 Draws two panels:
   left : from the start until the can is lifted   ("approach")
   right: from lifting the can until it is put down ("carry")
@@ -93,7 +93,7 @@ def main():
         print(__doc__)
         return
     d = json.load(open(sys.argv[1]))
-    out = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith('--') else sys.argv[1].replace('.json', '.png')
+    out = sys.argv[2] if len(sys.argv) > 2 else sys.argv[1].replace('.json', '.png')
     img, ext = load_map()
     appr, carry, appr_p, carry_p = split(d)
     fig, axes = plt.subplots(1, 2, figsize=(14, 7))
