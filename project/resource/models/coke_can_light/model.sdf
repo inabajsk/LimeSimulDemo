@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<!--
+  Light coke can for grasping demos (bt_catch / bt_pick).
+  - mass 0.039 kg (the stock coke_can is 0.39 kg, too heavy for the gripper)
+  - inertia recomputed for the reduced mass (solid cylinder r=0.033, h=0.122).
+    Changing only <mass> in the Gazebo GUI keeps the 0.39 kg inertia, which
+    makes the contact simulation unstable (robot can be flung or tipped).
+  - simple cylinder collision instead of the triangle mesh for stable contacts.
+  Install: cp -r coke_can_light ~/.gazebo/models/
+-->
+<sdf version="1.5">
+  <model name="coke_can_light">
+    <link name="link">
+      <inertial>
+        <pose>0 0 0.061 0 0 0</pose>
+        <mass>0.039</mass>
+        <inertia>
+          <ixx>5.90e-05</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>5.90e-05</iyy>
+          <iyz>0</iyz>
+          <izz>2.12e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0.061 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.033</radius>
+            <length>0.122</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>1000000.0</kp>
+              <kd>1.0</kd>
+              <min_depth>0.001</min_depth>
+              <max_vel>0.1</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <visual name="visual">
+        <pose>0.003937 0.0047244 -0.18 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://coke_can/meshes/coke_can.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

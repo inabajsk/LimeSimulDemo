@@ -15,7 +15,7 @@
         <Sleep name="sleep" time="[3]"/>
         <Fit2 name="fit2" distance="[0.175]"/>
         <Close name="close"/>
-        <ArmHome name="home"/>
+        <ArmCarry name="carry"/>
     </Sequence>
     </BehaviorTree>
 </root>

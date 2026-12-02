@@ -27,6 +27,39 @@ class ManipulatorNetwork(SubNet):
         self.run_actor('move_joint', *joint)
         return True
 
+    # carry pose: lift the grasped object in front of the robot.
+    # Folding all the way to 'home' while holding a can pushes the can
+    # against the robot body/camera, and the contact forces in Gazebo can
+    # spin or tip the robot. Keep the object away from the body instead.
+    @actor
+    def carry(self):
+        joint = [0.0, 1.0, 1.4, 0.0, -1.0, 0.0]
+        arm = self.get_value('arm')
+        v, a = arm.max_velocity, arm.max_acceleration
+        arm.max_velocity, arm.max_acceleration = 0.15, 0.15  # lift slowly so the can does not slip
+        try:
+            self.run_actor('move_joint', *joint)
+        finally:
+            arm.max_velocity, arm.max_acceleration = v, a
+        return True
+
+    # put pose: lower the grasped object slowly to the floor and release it.
+    # The joint values are the same as the 'pick' pose (the pose in which the
+    # can was grasped), so the can returns to the height it was picked at.
+    @actor
+    def put(self):
+        joint = [0.0, 1.75, 1.4, 0.0, -1.6, 0.0]
+        arm = self.get_value('arm')
+        v, a = arm.max_velocity, arm.max_acceleration
+        arm.max_velocity, arm.max_acceleration = 0.15, 0.15  # lower slowly so the can does not bounce
+        try:
+            self.run_actor('move_joint', *joint)
+        finally:
+            arm.max_velocity, arm.max_acceleration = v, a
+        self.run_actor('sleep', 1)
+        self.run_actor('open')
+        return True
+
     @actor
     def pos_home(self):
         angle = (0, 90, 0)

@@ -1,0 +1,11 @@
+<root>
+    <!-- pick & place: find the can, grasp it, and put it in the west room (near the start point) -->
+    <BehaviorTree ID="bt_pp_west">
+    <Sequence name="main">
+        <bt_search name="global_search"/>
+        <bt_catch name="pick_action"/>
+        <SetBlackboard name="set_destination" key="target_pose" value="[(-0.5, -0.5, 3.14)]" />
+        <bt_place name="place_action"/>
+    </Sequence>
+    </BehaviorTree>
+</root>

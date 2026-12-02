@@ -65,6 +65,27 @@ class ArmHome(ActorBT):
         )
         
         
+@behavior
+class ArmCarry(ActorBT):
+    desc = 'lift grasped object to carry position (away from robot body)'
+
+    def __init__(self, name, node):
+        super().__init__(name,
+            (
+                ('sleep', (1,)),
+                ('carry', None)
+            )
+        )
+
+
+@behavior
+class PutDown(ActorBT):
+    desc = 'lower grasped object to the floor and open the gripper'
+
+    def __init__(self, name, node):
+        super().__init__(name, 'put')
+
+
 # add
 @behavior
 class Close(ActorBT):
